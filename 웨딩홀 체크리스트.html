@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ef">
+<title>웨딩홀 암행투어</title>
+<style>
+:root{--bg:#f7f5ef;--paper:#fffefa;--ink:#262e28;--muted:#687169;--line:#e0e3da;--green:#315848;--soft:#e8efe8;--accent:#a0744d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #6a9882;outline-offset:2px}main,header>.inner,nav>.inner,footer>.inner{max-width:740px;margin:auto;padding:0 16px}header{background:var(--paper);border-bottom:1px solid var(--line);padding:20px 0 16px}header small{color:var(--accent);font-weight:700;letter-spacing:.08em}h1{font-size:26px;line-height:1.25;margin:5px 0 14px;letter-spacing:-.055em}h2{font-size:20px;margin:0 0 15px;letter-spacing:-.04em}h3{margin:0 0 12px;font-size:16px;color:var(--green)}.row{display:flex;gap:8px;align-items:center}.between{justify-content:space-between}.grow{flex:1;min-width:0}.muted{color:var(--muted);font-size:13px}.status{margin-top:10px;font-size:12px;color:var(--green)}.error{color:#a93b2f}.meter{height:5px;background:#dfe5db;border-radius:9px;overflow:hidden;margin-top:7px}.meter i{display:block;background:var(--green);height:100%;transition:width .2s}
+select,input:not([type=checkbox]),textarea{width:100%;min-width:0;border:1px solid #cfd6cb;background:#fff;border-radius:10px;padding:11px 12px;font-size:16px;min-height:45px}textarea{resize:vertical;min-height:70px}input[type=date],input[type=time]{display:block;max-width:100%}button{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 13px;min-height:44px;font-weight:650;font-size:14px}button.primary{background:var(--green);border-color:var(--green);color:white}button.subtle{background:transparent}nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:9px 0 8px;border-bottom:1px solid var(--line)}nav .inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}nav button{padding:9px 2px;font-size:12px;line-height:1.25}nav button.active{background:var(--green);color:#fff;border-color:var(--green)}main{padding-top:18px;padding-bottom:110px}.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:12px}.field{padding:12px 0;border-top:1px solid #eef0ea}.field:first-of-type{border-top:0;padding-top:0}.field:last-child{padding-bottom:0}.field>label,.field>.label{display:block;font-size:15px;font-weight:650;margin-bottom:8px;letter-spacing:-.02em}.choices{display:flex;gap:6px;flex-wrap:wrap}.choice{flex:1 0 auto;min-width:48px;background:#fff;border:1px solid #d4dbd1;font-weight:500}.choice.on{background:var(--soft);border-color:var(--green);color:var(--green);font-weight:750}.rating .choice{flex:1;min-width:0;font-size:17px;padding:9px 0}.check{display:flex;gap:11px;align-items:flex-start;font-size:15px;min-height:45px;padding:8px 0}.check input{accent-color:var(--green);width:23px;height:23px;flex:none;margin:0}.check:has(:checked){color:var(--green)}.sum{background:var(--green);color:white;border-radius:14px;padding:18px;margin:0 0 12px}.sum strong{font-size:32px;letter-spacing:-.04em}.sum .muted{color:#dce7df}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.score .field{padding:9px 0}.scoreinput{display:flex;align-items:center;gap:8px}.scoreinput input{max-width:108px}.listrow{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border:0}.listrow button{white-space:nowrap}.listname{font-weight:700;overflow-wrap:anywhere}.badge{background:var(--soft);color:var(--green);border-radius:8px;padding:3px 8px;font-size:12px;white-space:nowrap}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1 0 auto}.danger{color:#a23b30}.hidden{display:none!important}footer{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);z-index:10;padding:10px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -3px 18px #2d3c2d09}footer .inner{display:flex;gap:8px}footer button{flex:1}#toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);z-index:50;background:#263b31;color:white;padding:12px 18px;border-radius:12px;font-size:14px;max-width:90vw;box-shadow:0 3px 15px #0002}details summary{cursor:pointer;font-weight:700;color:var(--green)}.unitwrap{display:flex;align-items:center;gap:8px}.unitwrap span{white-space:nowrap;color:var(--muted);font-size:14px} @media(min-width:650px){header{padding-top:26px}main{padding-top:22px}.card{padding:20px}}@media print{header,nav,footer,.actions{display:none}main{padding:0}.card{break-inside:avoid}}
+
+[hidden]{display:none!important}.important{color:#b13c35}.mini{font-size:12px}.warning{background:#fff0df;color:#9b4d24;border:1px solid #e9c5a2;padding:12px;border-radius:12px;margin-bottom:14px;font-weight:700;font-size:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:15px}.stat{background:#f0f2eb;border-radius:12px;padding:10px 5px;text-align:center}.stat strong{display:block;font-size:25px;color:var(--green)}.stat small{font-size:12px;color:var(--muted)}.badge.ok{background:#e2f0e6;color:#276548}.badge.hold{background:#fff1d8;color:#885c18}.badge.fail{background:#fce6e2;color:#a3352b}.badge.neutral{background:#eee;color:#555}.modal{position:fixed;inset:0;background:#15291fc0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px}.modal .card{width:min(580px,100%);max-height:85vh;overflow:auto}.modal textarea{min-height:170px;word-break:break-all}.modal p{font-size:13px;color:var(--muted)}.actions button{white-space:normal;min-width:0}.choices .choice{max-width:100%} @media(min-width:650px){nav .inner{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+#authGate{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px}#authGate .auth-card{max-width:420px;width:100%;padding:26px}#authGate h1{margin:8px 0 10px}#authGate label{display:block;font-size:14px;font-weight:650;margin:15px 0 5px}#authGate .primary{width:100%;margin-top:16px}#authGate .actions{margin-top:12px}#authMessage{white-space:pre-line;margin:12px 0 0;overflow-wrap:anywhere}#accountBar{margin:12px 0 9px;gap:8px}#accountEmail{overflow-wrap:anywhere}#logout{min-height:34px;padding:5px 10px;font-size:12px;flex:none}#saveStatus{overflow-wrap:anywhere}.syncPending{color:#9b642e} .auth-caption{margin:0 0 12px;color:var(--muted);font-size:14px}
+@media print{#authGate,#accountBar{display:none!important}}
+</style>
+</head>
+<body>
+<div id="authGate"><section class="card auth-card"><small class="muted">2028년 2월 예식 준비</small><h1>웨딩홀 암행투어 체크리스트</h1><p class="auth-caption">두 사람의 투어 기록을 함께 확인하고 수정하세요.</p><form id="loginForm" hidden><label for="loginEmail">이메일</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="등록한 이메일 주소"><label for="loginPassword">비밀번호</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="체크리스트 비밀번호"><button id="loginBtn" type="submit" class="primary">로그인</button></form><p id="authMessage" role="status" class="muted">연결 확인 중…</p><div class="actions"><button id="gateRetry" hidden>다시 연결</button><button id="gateLogout" hidden>다른 계정으로 로그인</button></div></section></div>
+<div id="app" hidden>
+<header><div class="inner"><small>2028년 2월 예식 준비</small><h1>웨딩홀 암행투어 체크리스트</h1><div class="row"><select id="venue" class="grow" aria-label="웨딩홀 선택"></select><button id="add">+ 추가</button></div><div class="row between muted" id="accountBar"><span id="accountEmail"></span><button id="logout" class="subtle">로그아웃</button></div><div class="row between status"><span id="saveStatus" role="status">자동 저장</span><span id="progressText"></span></div><div class="meter"><i id="progress"></i></div></div></header>
+<nav><div class="inner" aria-label="체크리스트 구분"><button data-tab="0">01 교통·주차</button><button data-tab="1">02 홀 외부</button><button data-tab="2">03 홀 내부</button><button data-tab="3">04 연회장</button><button data-tab="4">05 종합평가</button><button data-tab="5">후보 비교·저장</button></div></nav>
+<main id="content"></main>
+<footer><div class="inner"><button id="prev">이전</button><button id="next" class="primary">다음: 홀·동선</button></div></footer>
+</div>
+<div id="toast" class="hidden" role="status"></div><input id="importFile" type="file" accept=".json,application/json" class="hidden">
+<div id="transfer" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="transferTitle"><section class="card"><div class="row between"><h3 id="transferTitle">기록 이동</h3><button id="transferClose">닫기</button></div><p>기록에는 작성한 내용이 포함됩니다. 신뢰하는 상대에게만 공유하세요.</p><textarea id="transferText" aria-label="JSON 또는 공유 코드" placeholder="JSON, 공유 코드 또는 공유 링크 붙여넣기"></textarea><div class="actions"><button id="transferCopy" class="primary">복사</button><button id="transferApply" class="primary">기록 복원</button></div></section></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+"use strict";
+const field=(id,label,type="text",options=[],important=false)=>({id,label,type,options,important});
+const choice=(id,label,options,important=false)=>field(id,label,"choice",options.split("|"),important);
+const q=(id,label,important=false)=>choice(id,label,"좋음|보통|아쉬움|미확인",important);
+const t=(id,label)=>field(id,label,"textarea");
+const rating=(id,label,weight)=>field(id,label+" ("+weight+"점)","rating",weight);
+const note=(id)=>["현장 메모",[t(id,"추가 메모")]];
+const sections=[
+{title:"01. 교통 및 주차",groups:[
+["차량",[
+q("parkingSpace","주차장 규모와 주차 공간의 여유"),
+choice("parkingType","내부·외부 주차장 구분","내부|외부|내부+외부|미확인",true),
+choice("externalwalkBand","외부 주차장 → 홀 도보 시간","3분 이내|3~5분|5~10분|10분 초과|해당 없음|미확인",true),
+choice("shuttleRequired","외부 주차장 셔틀 필수 여부","불필요|필수|해당 없음|미확인",true),
+q("driveQuality","주차장 진입로 및 출차 편의성",true),
+choice("freeTime","무료 주차 지원 시간","1시간 이하|1~2시간 미만|2시간 이상|미확인"),
+q("garageRoute","주차장 → 홀 이동 편의성"),
+q("suvQuality","대형 SUV 주차 및 회차 편의성")]],
+["대중교통",[
+choice("stationwalkBand","지하철역 → 홀 실제 도보 시간","3분 이내|3~5분|5~10분|10분 초과|미확인",true),
+q("walkQuality","언덕 및 보행 동선의 편의성"),
+choice("stationShuttle","지하철역 셔틀 운행 여부","있음|없음|미확인"),
+q("accessibleQuality","어르신·유모차 이동 편의성")]],
+["위치 기록 (선택)",[field("station","가까운 역·노선"),t("external","외부 주차장 명칭·주소"),field("walkExact","실측 도보 시간 등 참고")]],note("note0")]},
+{title:"02. 홀 외부 및 하객 동선",groups:[
+["건물",[q("building","건물 외관 및 전체적인 첫인상"),q("entrance","웨딩홀 입구를 찾기 쉬운지")]],
+["로비",[q("lobbyBright","로비의 밝기와 개방감",true),q("lobbySeat","하객 대기 및 착석 공간",true),choice("overlapQuality","다른 예식 하객과 동선 중복","없음|약간|심함|미확인",true)]],
+["이동",[q("liftQuality","엘리베이터 대기 및 층간 이동 편의성",true),choice("crowd","예식 직전·직후 혼잡도","여유|보통|혼잡|미확인")]],
+["시설",[q("restroom","화장실 규모 및 청결 상태"),q("giftTable","축의대·포토테이블 배치")]],note("note1")]},
+{title:"03. 홀 내부 및 예식 분위기",groups:[
+["분위기",[choice("vibe","홀 스타일","채플형|밝은 홀|어두운 홀|기타|미확인"),q("interior","전체적인 인테리어 만족도",true)]],
+["규모·좌석",[q("hallSize","홀 규모, 천고 및 개방감",true),q("seatRoom","하객 좌석의 충분함",true),choice("blindSpot","기둥 및 사각지대로 인한 시야 방해","없음|일부 있음|심함|미확인",true),q("seatSpacing","좌석 간격 및 통행 공간")]],
+["예식 연출",[q("aisleQuality","버진로드 길이 및 단차"),q("entryQuality","신랑·신부 입장 동선"),q("flower","꽃장식 및 내부 장식 퀄리티"),q("lightingQuality","조명 밝기 및 예식 연출"),q("avQuality","음악·마이크·스크린 상태"),q("photoQuality","본식 사진이 잘 나올 것 같은지")]],note("note2")]},
+{title:"04. 연회장 및 부대시설",groups:[
+["연회장",[q("banquetRoute","홀 → 연회장 이동 편의성",true),q("banquetSpace","연회장 규모 및 좌석 간격"),choice("meal","식사 형태","뷔페|코스|한상차림|기타|미확인"),choice("banquetCrowd","다른 예식 하객과 혼잡 여부","없음|약간|심함|미확인")]],
+["신부대기실·혼주",[q("brideRoomQuality","신부대기실 크기 및 인테리어"),q("bridePhoto","자연광 및 사진 촬영 환경"),q("brideRoute","신부대기실 → 홀 입장 동선"),q("familyQuality","혼주 대기 및 편의시설")]],
+["직원·주변",[q("staff","안내 직원·주차요원 친절도"),q("nearby","주변 카페 및 편의시설")]],note("note3")]},
+{title:"05. 종합평가 및 최종 메모",groups:[
+["종합 평가",[rating("p2parking","교통 및 주차",30),rating("p2flow","홀 외부 및 하객 동선",20),rating("p2hall","홀 내부 및 예식 분위기",30),rating("p2meal","연회장 및 식사 환경",15),rating("p2facility","부대시설",5)]],
+["최종 메모",[t("good","가장 좋았던 점"),t("bad","가장 아쉬웠던 점"),t("consult","계약상담 시 추가 확인할 사항"),t("other","기타 특이사항·사진 기록")]],
+["최종 판단",[choice("decision","후보 판단","통과|보류|탈락")]]]}
+];
+const basics=[field("hall","웨딩홀 / 홀 이름"),field("date","방문 날짜","date"),field("time","방문 시간","time")];
+const defaults=["더베일리하우스 삼성","더채플 앳 청담 · 채플홀","더채플 앳 청담 · 커티지홀","더채플 앳 논현 · 라포레","더채플 앳 논현 · 라메르","아펠가모 선릉","르비르모어 선릉 · 클리타홀","상록아트홀 · 그랜드볼룸","노블발렌티 대치","아펠가모 잠실","아펠가모 반포","아펠가모 공덕 · 라로브","아펠가모 공덕 · 마리에","그랜드컨벤션센터 · 리젠시홀","더컨벤션 영등포 · 그랜드볼룸","더컨벤션 영등포 · 다이너스티홀"];
+const all=[...basics,...sections.flatMap(x=>x.groups.flatMap(g=>g[1]))],checks=sections.slice(0,4).flatMap(x=>x.groups.flatMap(g=>g[1])).filter(f=>f.type==="choice"),scores=all.filter(f=>f.type==="rating");
+const KEY="wedding-tour-checklist-v2",OLDKEY="wedding-tour-checklist-v1",$=id=>document.getElementById(id);
+let state=fresh(),tab=0,filter="전체",sortMode="점수순",storageOK=true,migrated=false,initialError=false;
+function fresh(){return {version:2,active:"v0",ui:{tab:0,filter:"전체",sortMode:"점수순"},venues:defaults.map((name,i)=>({id:"v"+i,name,values:{hall:name}}))}}
+const present=(v,f)=>v[f.id]!==undefined&&v[f.id]!==""&&v[f.id]!==null;
+const current=()=>state.venues.find(v=>v.id===state.active)||state.venues[0];
+function progress(v){return [checks.filter(f=>present(v,f)).length,checks.length]}
+function total(v){return scores.reduce((a,f)=>a+((Number(v[f.id])||0)*f.options/5),0)}
+function scoreCount(v){return scores.filter(f=>present(v,f)).length}
+function visited(v){return all.some(f=>f.id!=="hall"&&present(v,f))}
+function status(v){return v.decision|| (visited(v)?"미판정":"미방문")}
+function warning(v){return v.shuttleRequired==="필수"}
+function scoreText(v){return scoreCount(v)?total(v)+"점"+(scoreCount(v)<scores.length?" (일부)":""):"미평가"}
+function plainValues(o){const a={};for(const [k,v] of Object.entries(o||{})){if(!["__proto__","constructor","prototype"].includes(k)&&(typeof v==="string"||typeof v==="number"||typeof v==="boolean"))a[k]=v}return a}
+function band(x,external=false){if(x===""||x===undefined||x===null||!Number.isFinite(Number(x))||Number(x)<0)return "";const n=Number(x);return n<=3?"3분 이내":n<=5?"3~5분":n<=10?"5~10분":"10분 초과"}
+function migrateValues(old){const v={};for(const k of ["hall","date","time","station","external","meal"])if(old[k]!==undefined)v[k]=String(old[k]);v.vibe=({"밝은 하우스형":"밝은 홀","어두운 호텔형":"어두운 홀","채플형":"채플형","기타":"기타"})[old.vibe]||"";
+ v.externalwalkBand=band(old.externalwalk,true);v.stationwalkBand=band(old.stationwalk);
+ if(old.guestfree!==undefined&&old.guestfree!==""&&Number.isFinite(Number(old.guestfree))){const n=Number(old.guestfree);v.freeTime=n<=1?"1시간 이하":n<2?"1~2시간 미만":"2시간 이상"}
+ for(const [a,b] of [["walkquality","walkQuality"],["accessible","accessibleQuality"],["drive","driveQuality"]])v[b]=({"편리":"좋음","보통":"보통","불편":"아쉬움","쉬움":"좋음","어려움":"아쉬움"})[old[a]]||"";
+ v.overlapQuality=({"없음":"없음","약간":"약간","심함":"심함"})[old.overlap]||"";
+ v.liftQuality=({"양호":"좋음","보통":"보통","혼잡":"아쉬움"})[old.liftcrowd]||"";
+ if(old.pillar==="없음")v.blindSpot="없음";
+ v.good=[old.good1,old.good2,old.good3].filter(Boolean).join("\n");v.bad=[old.bad1,old.bad2,old.bad3].filter(Boolean).join("\n");v.other=old.photomemo||"";
+ v.walkExact=[old.externalwalk!==undefined&&old.externalwalk!==""?"외부 "+old.externalwalk+"분":"",old.stationwalk!==undefined&&old.stationwalk!==""?"역 "+old.stationwalk+"분":"",old.guestfree!==undefined&&old.guestfree!==""?"무료 주차 "+old.guestfree+"시간":""].filter(Boolean).join(" / ");
+ return v;
+}
+function validate(raw){if(!raw||![1,2].includes(raw.version)||!Array.isArray(raw.venues)||!raw.venues.length||raw.venues.length>400)throw Error("잘못된 백업");
+ const seen=new Set(),venues=raw.venues.map(v=>{if(!v||typeof v.id!=="string"||seen.has(v.id)||typeof v.name!=="string"||!v.name.trim()||!v.values||typeof v.values!=="object")throw Error("잘못된 후보");seen.add(v.id);
+ const source=raw.version===1?migrateValues(v.values):v.values,values={};
+ for(const f of all){const x=source[f.id];if(typeof x!=="string"&&typeof x!=="number")continue;const s=String(x);if(f.type==="choice"&&!f.options.includes(s))continue;if(f.type==="rating"&&!["1","2","3","4","5"].includes(s))continue;values[f.id]=s}
+ if(!values.hall)values.hall=v.name;const result={id:v.id,name:v.name,values};const legacy=raw.version===1?plainValues(v.values):plainValues(v.legacy);if(Object.keys(legacy).length)result.legacy=legacy;return result});
+ return {version:2,active:seen.has(raw.active)?raw.active:venues[0].id,ui:{tab:Number.isInteger(raw.ui?.tab)&&raw.ui.tab>=0&&raw.ui.tab<=5?raw.ui.tab:0,filter:["전체","통과","보류","탈락","미판정","미방문"].includes(raw.ui?.filter)?raw.ui.filter:"전체",sortMode:["점수순","등록순"].includes(raw.ui?.sortMode)?raw.ui.sortMode:"점수순"},venues};
+}
+// Keep the previous local-only records untouched; import them explicitly if needed.
+let legacyRecord=null;
+try{const raw=localStorage.getItem(KEY),old=localStorage.getItem(OLDKEY);if(raw||old){const saved=validate(JSON.parse(raw||old));if(saved.venues.length!==defaults.length||saved.venues.some((v,i)=>v.id!=="v"+i||v.name!==defaults[i]||visited(v.values)||v.legacy))legacyRecord=saved;}}catch(e){initialError=true}
+function applyUI(){tab=state.ui?.tab??0;filter=state.ui?.filter??"전체";sortMode=state.ui?.sortMode??"점수순"}
+function persist(){state.ui={tab,filter,sortMode};savePreferences();updateSyncStatus()}
+function esc(x){return String(x??"").replace(/[&<>"']/g,k=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[k]))}
+function updateProgress(){if(!current())return;const [a,b]=progress(current().values);$("progressText").textContent=a+" / "+b+" 항목";$("progress").style.width=(a/b*100)+"%";const el=$("total");if(el)el.textContent=scoreCount(current().values)?total(current().values):"–";const count=$("scoreCount");if(count)count.textContent="배점 입력 "+scoreCount(current().values)+"/"+scores.length;const warn=$("parkingWarn");if(warn)warn.hidden=!warning(current().values)}
+function updateVenue(){ $("venue").innerHTML=state.venues.map(v=>'<option value="'+esc(v.id)+'">'+esc(v.values.hall||v.name)+'</option>').join("");$("venue").value=current()?.id||""}
+function setval(id,value){if(!ready||!current())return;const v=current();value=String(value??"");if(String(v.values[id]??"")!==value){v.values[id]=value;if(id==="hall"&&value.trim())v.name=value.trim();queueRows([{venue_id:v.id,field_id:id,value}]);}persist();updateProgress()}
+function renderField(f,v){const value=v[f.id]??"",id=esc(f.id),label=esc(f.label),mark=f.important?'<span class="important">★ </span>':"";
+ if(f.type==="choice"||f.type==="rating"){const opts=f.type==="rating"?[1,2,3,4,5]:f.options;return '<div class="field"><div class="label '+(f.important?"important":"")+'" id="l-'+id+'">'+mark+label+'</div><div class="choices '+(f.type==="rating"?"rating":"")+'" role="group" aria-labelledby="l-'+id+'">'+opts.map(x=>'<button class="choice '+(String(value)===String(x)?"on":"")+'" data-choice="'+id+'" data-value="'+esc(x)+'" aria-pressed="'+(String(value)===String(x))+'">'+esc(x)+'</button>').join("")+'</div></div>'}
+ let input=f.type==="textarea"?'<textarea id="f-'+id+'" data-id="'+id+'" placeholder="필요한 내용만 입력" rows="2">'+esc(value)+'</textarea>':'<input id="f-'+id+'" data-id="'+id+'" type="'+f.type+'" value="'+esc(value)+'" '+(f.type==="text"?'placeholder="내용 입력"':'')+'>';
+ return '<div class="field"><label for="f-'+id+'">'+label+'</label>'+input+'</div>';
+}
+function sorted(venues){const list=[...venues];if(sortMode==="등록순")return list;return list.sort((a,b)=>(scoreCount(b.values)===5)-(scoreCount(a.values)===5)||(scoreCount(b.values)>0)-(scoreCount(a.values)>0)||total(b.values)-total(a.values))}
+function statusBadge(s){return '<span class="badge '+({"통과":"ok","보류":"hold","탈락":"fail"}[s]||"neutral")+'">'+esc(s)+'</span>'}
+function comparison(){const counts=["통과","보류","탈락","미방문"].map(s=>'<div class="stat"><strong>'+state.venues.filter(v=>status(v.values)===s).length+'</strong><small>'+s+'</small></div>').join("");
+ const list=sorted(state.venues).filter(v=>filter==="전체"||status(v.values)===filter);
+ return '<h2>후보 비교 및 저장</h2><section class="card"><div class="stats">'+counts+'</div><div class="row between"> <select id="filter" aria-label="후보 필터">'+["전체","통과","보류","탈락","미판정","미방문"].map(s=>'<option '+(filter===s?'selected':'')+'>'+s+'</option>').join("")+'</select><select id="sort" aria-label="정렬">'+["점수순","등록순"].map(s=>'<option '+(sortMode===s?'selected':'')+'>'+s+'</option>').join("")+'</select></div><div class="muted">평가 완료 홀 우선 · 일부 점수는 별도 표시</div>'+list.map(v=>{const a=v.values,[done,max]=progress(a);return '<div class="listrow"><div class="grow"><div class="listname">'+esc(a.hall||v.name)+'</div><div class="muted">'+done+'/'+max+' 항목 · '+esc(scoreText(a))+'</div>'+(warning(a)?'<div class="important mini">주차 기준 미충족 · 셔틀 필수</div>':'')+'</div>'+statusBadge(status(a))+'<button data-open="'+esc(v.id)+'">열기</button></div>'}).join("")+(list.length?'':'<p class="muted">해당 후보가 없습니다.</p>')+'</section>'+
+ '<section class="card"><h3>PDF 결과지</h3><div class="actions"><button id="pdfCurrent" class="primary">현재 홀 PDF</button><button id="pdfAll" class="primary">전체 결과 PDF</button></div><p class="muted">전체 후보 점수·판정·영역별 평가와 작성한 홀의 상세 기록을 포함합니다.</p></section>'+
+ '<section class="card"><h3>클라우드 저장 및 백업</h3><div class="actions"><button id="copyJSON" class="primary">전체 기록 JSON 복사</button><button id="pasteJSON">JSON 붙여넣기</button><button id="backup">JSON 파일 백업</button><button id="restore">백업 파일 불러오기</button><button id="shareLink">접속 링크 복사</button><button id="exportText">전체 결과 TXT</button></div><p class="muted">로그인한 두 사람은 같은 기록을 자동 저장하고 실시간으로 확인할 수 있습니다. JSON 복원은 두 사람의 공통 기록을 교체하므로 먼저 백업하세요. 접속 링크에는 기록이 포함되지 않으며 로그인해야 내용을 볼 수 있습니다.</p>'+(legacyRecord?'<button id="importLegacy">이 브라우저의 기존 기록 가져오기</button>':'')+(state.venues.some(v=>v.legacy)?'<button id="legacy">이전 버전 원본 기록 백업</button>':'')+'</section>'+
+ '<section class="card"><h3>현재 후보 관리</h3><div class="actions"><button id="rename">이름 변경</button><button id="reset" class="danger">기록 초기화</button><button id="remove" class="danger">후보 삭제</button></div></section><section class="card"><h3>전체 데이터 초기화</h3><p class="muted">두 사람의 공통 평가·입력·메모·추가 후보를 초기화하고 기본 후보 16개로 돌아갑니다. 초기화 전 JSON 백업을 권장합니다.</p><div class="actions"><button id="resetAll" class="danger">전체 데이터 초기화</button></div></section>';
+}
+function render(){if(!state.venues.length){$("content").innerHTML='<section class="card"><p>등록된 후보가 없습니다. 위의 + 추가 버튼으로 웨딩홀을 등록해 주세요.</p></section>';$("progressText").textContent="";$("progress").style.width="0%";persist();return;}document.querySelectorAll("nav button").forEach(b=>{b.classList.toggle("active",+b.dataset.tab===tab);b.setAttribute("aria-current",+b.dataset.tab===tab?"page":"false")});let v=current()?.values||{},html="";
+ if(tab<5){const sec=sections[tab];html='<h2>'+sec.title+'</h2>'+(tab===0?'<div class="card"><h3>방문 정보</h3>'+basics.map(f=>renderField(f,v)).join("")+'</div><p class="muted"><span class="important">★</span> 중요 항목 · 보지 못한 부분은 미확인으로 선택하세요.</p>':'');
+ if(tab===0||tab===4)html+='<div id="parkingWarn" class="warning" '+(warning(v)?"":"hidden")+'>주차 기준 미충족: 외부 주차장 셔틀 필수. 최종 판단은 직접 선택하세요.</div>';
+ for(const [name,fields] of sec.groups){html+='<section class="card"><h3>'+name+'</h3>';if(name==="종합 평가")html+='<div class="sum"><div class="muted">총점 (자동 합산)</div><strong id="total">'+(scoreCount(v)?total(v):"–")+'</strong> / 100<div class="muted" id="scoreCount">배점 입력 '+scoreCount(v)+'/5</div></div><p class="muted">5점이 가장 좋음. 미입력 영역은 합산하지 않습니다.</p>';html+=fields.map(f=>renderField(f,v)).join("")+'</section>'}
+ if(tab===4)html+='<section class="card"><div class="actions"><button id="pdfCurrent" class="primary">현재 홀 결과 PDF 다운로드</button></div></section>';
+ }else html=comparison();
+ $("content").innerHTML=html;$("prev").textContent=tab===0?"후보 비교":"이전";$("next").textContent=["다음: 홀 외부","다음: 홀 내부","다음: 연회장","다음: 종합평가","완료 · 후보 비교","현재 홀 체크리스트"][tab];updateProgress();persist();
+}
+function go(x){tab=x;render();window.scrollTo(0,0)}
+function pick(id){state.active=id;updateVenue();go(0)}
+$("venue").addEventListener("change",e=>pick(e.target.value));
+$("add").onclick=()=>{if(!ready)return;const name=prompt("추가할 웨딩홀 / 홀 이름");if(!name||!name.trim())return;if(state.venues.length>=400){toast("후보는 최대 400개까지 추가할 수 있습니다.");return;}const id="v"+Date.now()+"-"+Math.random().toString(36).slice(2,9),venue={id,name:name.trim(),values:{hall:name.trim()}};const order=Math.max(-1,...state.venues.map(v=>metaFor(v.id)?.order??0))+1;state.venues.push(venue);queueRows([{venue_id:id,field_id:META,value:{name:venue.name,order,deleted:false}},{venue_id:id,field_id:"hall",value:venue.name}]);pick(id)};
+document.querySelector("nav").onclick=e=>{const b=e.target.closest("[data-tab]");if(b)go(+b.dataset.tab)};
+$("prev").onclick=()=>go(tab===0?5:tab-1);$("next").onclick=()=>go(tab===5?0:tab+1);
+function saveControl(e){const el=e.target;if(!all.some(f=>f.id===el.dataset.id))return;setval(el.dataset.id,el.type==="checkbox"?el.checked:el.value)}
+$("content").addEventListener("input",saveControl);
+$("content").addEventListener("change",e=>{saveControl(e);if(e.target.id==="filter"){filter=e.target.value;render()}else if(e.target.id==="sort"){sortMode=e.target.value;render()}else if(e.target.dataset.id==="hall"){current().name=e.target.value.trim()||current().name;updateVenue();persist()}});
+function openTransfer(title,value="",readOnly=false){$("transferTitle").textContent=title;$("transferText").value=value;$("transferText").readOnly=readOnly;$("transferCopy").hidden=!readOnly;$("transferApply").hidden=readOnly;$("transfer").classList.remove("hidden");$("transferText").focus();if(readOnly)$("transferText").select()}
+$("transferClose").onclick=()=>{$("transfer").classList.add("hidden")};
+async function copyText(value,title){try{if(!navigator.clipboard)throw Error("clipboard unavailable");await navigator.clipboard.writeText(value);toast("복사했습니다.")}catch{openTransfer(title,value,true)}}
+$("transferCopy").onclick=async()=>{const el=$("transferText");el.select();try{if(navigator.clipboard)await navigator.clipboard.writeText(el.value);else if(!document.execCommand("copy"))throw Error();toast("복사했습니다.")}catch{toast("선택된 내용을 직접 복사해 주세요.")}};
+function encodeShare(data){const bytes=new TextEncoder().encode(JSON.stringify(data));let str="";for(let i=0;i<bytes.length;i+=8192)str+=String.fromCharCode(...bytes.subarray(i,i+8192));return "WED2."+btoa(str).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function decodeShare(input){let x=input.trim();const match=x.match(/(?:^|#)WED2\.([A-Za-z0-9_-]+)$/);if(match){const base=match[1].replace(/-/g,"+").replace(/_/g,"/");const binary=atob(base);return JSON.parse(new TextDecoder().decode(Uint8Array.from(binary,ch=>ch.charCodeAt(0))))}return JSON.parse(x)}
+function importRecord(input){if(!ready)return false;const next=validate(decodeShare(input));if(!confirm("두 사람의 공통 후보와 기록을 가져온 데이터로 교체할까요? 먼저 JSON 백업을 보관하고 상대방과 확인하세요."))return false;replaceShared(next);toast("복원 내용 저장 중입니다.");return true}
+$("transferApply").onclick=()=>{try{if(importRecord($("transferText").value))$("transfer").classList.add("hidden")}catch(e){toast("JSON 또는 공유 코드 형식이 올바르지 않습니다.")}};
+$("importFile").onchange=async e=>{const file=e.target.files[0];e.target.value="";if(!file)return;try{importRecord(await file.text())}catch{toast("백업 파일 형식이 올바르지 않습니다.")}};
+$("content").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.choice){const id=b.dataset.choice,val=b.dataset.value,next=String(current().values[id]??"")===val?"":val;setval(id,next);b.parentNode.querySelectorAll("button").forEach(x=>{const on=x.dataset.value===next;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))});return}
+ if(b.dataset.open){pick(b.dataset.open);return}
+ switch(b.id){
+ case"pdfCurrent":exportPdf(false,b);break;case"pdfAll":exportPdf(true,b);break;
+ case"backup":download("웨딩홀_기록_백업.json",JSON.stringify(state,null,2),"application/json");break;
+ case"copyJSON":await copyText(JSON.stringify(state),"전체 기록 JSON 복사");break;
+ case"pasteJSON":openTransfer("JSON 또는 공유 코드 붙여넣기");break;
+ case"restore":$("importFile").click();break;
+ case"shareLink":{if(location.protocol==="https:"||location.protocol==="http:"){await copyText(location.href.split("#")[0],"접속 링크 복사")}else{toast("Vercel에 배포된 주소에서 링크를 복사해 주세요.")}break}
+ case"importLegacy":if(legacyRecord)importRecord(JSON.stringify(legacyRecord));break;
+ case"legacy":download("웨딩홀_이전버전_원본백업.json",JSON.stringify({version:1,active:state.active,venues:state.venues.map(v=>({id:v.id,name:v.name,values:v.legacy||{hall:v.name}}))},null,2),"application/json");break;
+ case"exportText":download("웨딩홀_전체_투어기록.txt",state.venues.map(report).join("\n\n---------------------------\n\n"),"text/plain;charset=utf-8");break;
+ case"rename":{const name=prompt("웨딩홀 이름",current().name);if(name&&name.trim()){setval("hall",name.trim());updateVenue();render()}break}
+ case"resetAll":resetAll();break;
+ case"reset":if(confirm(current().name+"의 공통 체크리스트 기록을 초기화할까요? 상대방 화면에도 반영됩니다.")){const v=current();queueRows(all.map(f=>({venue_id:v.id,field_id:f.id,value:f.id==="hall"?v.name:""})));v.values={hall:v.name};render()}break;
+ case"remove":if(state.venues.length===1){toast("최소 한 개 후보가 필요합니다.");break}if(confirm(current().name+" 공통 후보와 기록을 삭제할까요? 상대방에게도 반영됩니다.")){const v=current(),meta=metaFor(v.id)||{name:v.name,order:0};queueRows([{venue_id:v.id,field_id:META,value:{...meta,deleted:true}}]);state.venues=state.venues.filter(x=>x.id!==v.id);pick(state.venues[0].id)}break;
+ }
+});
+function resetAll(){if(!confirm("두 사람의 모든 웨딩홀 평가·메모·추가 후보를 초기화할까요? 먼저 JSON 백업을 보관하세요."))return false;replaceShared(fresh());go(5);toast("초기화 내용 저장 중입니다.");return true;}
+// Old record-bearing links are not opened or applied automatically. Import via JSON / code after login.
+// Offline PDF generation: draw Korean text with device fonts, embed JPEG pages in a standard PDF.
+function pdfAnswer(f,v){
+ if(f.type==="check")return v[f.id]===true?"완료":"미체크";
+ if(!present(v,f))return "미입력";
+ const q=String(v[f.id]);
+ if(f.type==="rating")return q+" / 5 · "+(Number(q)*f.options/5)+" / "+f.options+"점";
+ if(f.type==="score")return q+" / "+f.options;
+ if(f.type==="number"&&f.options)return q+" "+f.options;
+ return q;
+}
+const pdfFont='"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",sans-serif';
+function pdfPageMaker(){
+ const W=1240,H=1754,M=75,B=H-100,canvas=document.createElement("canvas");
+ canvas.width=W;canvas.height=H;
+ const ctx=canvas.getContext("2d",{alpha:false});
+ if(!ctx)throw Error("PDF canvas unavailable");
+ const imgs=[];let y=0,header="",sub="",pageOpen=false;
+ const color={ink:"#24332b",green:"#315848",muted:"#687169",rule:"#dfe5db",pale:"#edf2ec"};
+ function font(size,bold=false){ctx.font=(bold?"700 ":"400 ")+size+"px "+pdfFont;}
+ function text(str,x,at,size=25,bold=false,fill=color.ink){font(size,bold);ctx.fillStyle=fill;ctx.textBaseline="top";ctx.fillText(String(str),x,at);}
+ function wrap(str,width,size=25,bold=false){font(size,bold);const lines=[];for(const paragraph of String(str).replace(/\r/g,"").split("\n")){let line="";for(const ch of Array.from(paragraph)){if(line&&ctx.measureText(line+ch).width>width){lines.push(line);line=ch;}else line+=ch;}lines.push(line);}return lines;}
+ function line(x1,x2,at){ctx.fillStyle=color.rule;ctx.fillRect(x1,at,x2-x1,2);}
+ function finish(){
+  if(!pageOpen)return;
+  line(M,W-M,H-77);text("웨딩홀 암행투어 · 2028년 2월 예식 준비",M,H-57,19,false,color.muted);
+  const pg=String(imgs.length+1);font(19);text(pg,W-M-ctx.measureText(pg).width,H-57,19,false,color.muted);
+  const encoded=canvas.toDataURL("image/jpeg",0.90).split(",")[1],raw=atob(encoded),bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);imgs.push(bytes);pageOpen=false;
+ }
+ function page(title,subtitle,cont=false){
+  finish();header=title;sub=subtitle;ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=color.green;ctx.fillRect(0,0,W,17);
+  text("웨딩홀 암행투어 결과지"+(cont?" · 계속":""),M,56,22,true,color.green);
+  y=96;
+  for(const l of wrap(title,W-2*M,39,true)){text(l,M,y,39,true);y+=50;}
+  for(const l of wrap(subtitle,W-2*M,24)){text(l,M,y,24,false,color.muted);y+=33;}
+  y+=14;line(M,W-M,y);y+=25;pageOpen=true;
+ }
+ function ensure(h){if(y+h>B)page(header,sub,true);}
+ function heading(title){
+  const ls=wrap(title,W-2*M-24,27,true);const h=ls.length*35+16;
+  ensure(h+48);ctx.fillStyle=color.pale;ctx.fillRect(M,y,W-2*M,h);
+  ls.forEach((l,i)=>text(l,M+12,y+8+i*35,27,true,color.green));y+=h+5;
+ }
+ function row(label,value){
+  const lw=445,rx=M+lw+27,rw=W-M-rx,ls=wrap(label,lw-12,24,true),vs=wrap(value,rw-10,26);
+  let i=0,j=0;
+  while(i<ls.length||j<vs.length){
+   ensure(45);const fit=Math.max(1,Math.floor((B-y-11)/32)),count=Math.min(fit,Math.max(ls.length-i,vs.length-j));
+   const h=count*32+10;
+   for(let k=0;k<count;k++){if(i+k<ls.length)text(ls[i+k],M+9,y+5+k*32,24,true);if(j+k<vs.length)text(vs[j+k],rx,y+4+k*32,26,false,value==="미입력"||value==="미체크"?color.muted:color.ink);}
+   y+=h;line(M,W-M,y);y+=1;i+=count;j+=count;
+   if(i<ls.length||j<vs.length)page(header,sub,true);
+  }
+ }
+ function summary(venues){
+  page("전체 후보 비교","총점과 입력 현황 · 기록이 있는 후보는 뒤에 상세 결과를 포함합니다.");
+  heading("후보별 평가");
+  for(const v of venues){const a=v.values,[done,max]=progress(a),sc=scoreCount(a);row(a.hall||v.name,(sc?total(a)+"/100점"+(sc<5?" (일부 평가)":""):"미평가")+" · 기록 "+done+"/"+max+" · "+status(a)+(warning(a)?" · 셔틀 필수":""));}
+  heading("영역별 점수 비교");for(const v of venues){const a=v.values;row(a.hall||v.name,scores.map(f=>f.label+": "+(present(a,f)?Number(a[f.id])*f.options/5+"점":"미평가")).join(" / "));}
+ }
+ function detail(v){
+  const a=v.values,score=scoreCount(a),name=a.hall||v.name,meta="방문: "+(a.date||"미입력")+(a.time?" "+a.time:"")+"  |  총점: "+(score?total(a)+"/100점":"미평가")+" (배점 "+score+"/5)";
+  for(const sec of sections){
+   page(name,meta+" · "+status(a));heading(sec.title);if(warning(a)&&sec===sections[0])row("주차 기준","미충족 · 외부 주차장 셔틀 필수");
+   for(const [name,fields] of sec.groups){heading(name);for(const f of fields)row(f.label,pdfAnswer(f,a));}
+  }
+ }
+ return {summary,detail,finish,imgs,W,H};
+}
+function makePdf(venues,includeSummary=false){
+ const maker=pdfPageMaker();
+ if(includeSummary)maker.summary(venues);
+ const details=includeSummary?venues.filter(v=>visited(v.values)):venues;
+ details.forEach(maker.detail);maker.finish();
+ const {imgs,W,H}=maker,encoder=new TextEncoder(),parts=[],offsets=[0];let pos=0;
+ const append=x=>{const b=typeof x==="string"?encoder.encode(x):x;parts.push(b);pos+=b.length;};
+ function obj(id,content,bytes){offsets[id]=pos;append(id+" 0 obj\n"+content);if(bytes){append("\nstream\n");append(bytes);append("\nendstream");}append("\nendobj\n");}
+ append("%PDF-1.4\n");append(Uint8Array.from([37,226,227,207,211,10]));
+ obj(1,"<< /Type /Catalog /Pages 2 0 R >>");obj(2,"<< /Type /Pages /Count "+imgs.length+" /Kids ["+imgs.map((_,i)=>(3+i*3)+" 0 R").join(" ")+"] >>");
+ imgs.forEach((img,i)=>{const page=3+i*3,stream=page+1,image=page+2;
+  obj(page,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 "+image+" 0 R >> >> /Contents "+stream+" 0 R >>");
+  const ops=encoder.encode("q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n");
+  obj(stream,"<< /Length "+ops.length+" >>",ops);
+  obj(image,"<< /Type /XObject /Subtype /Image /Width "+W+" /Height "+H+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+img.length+" >>",img);
+ });
+ const xref=pos;append("xref\n0 "+offsets.length+"\n0000000000 65535 f \n");for(let i=1;i<offsets.length;i++)append(String(offsets[i]).padStart(10,"0")+" 00000 n \n");
+ append("trailer\n<< /Size "+offsets.length+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n");
+ return new Blob(parts,{type:"application/pdf"});
+}
+function exportPdf(allVenues,button){
+ const original=button.textContent;button.disabled=true;button.textContent="PDF 생성 중…";
+ try{
+  const copy=JSON.parse(JSON.stringify(allVenues?state.venues:[current()]));
+  if(allVenues)copy.sort((a,b)=>(scoreCount(b.values)===5)-(scoreCount(a.values)===5)||(scoreCount(b.values)>0)-(scoreCount(a.values)>0)||total(b.values)-total(a.values));
+  const blob=makePdf(copy,allVenues);
+  const name=(allVenues?"웨딩홀_전체_투어결과":(copy[0].values.hall||copy[0].name)+"_투어결과").replace(/[\\/:*?"<>|]/g,"_")+".pdf";
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  toast("PDF를 생성했습니다. 다운로드를 확인하세요.");
+ }catch(err){console.error(err);toast("PDF 생성에 실패했습니다. 다시 시도하거나 TXT로 저장해 주세요.");}
+ finally{button.disabled=false;button.textContent=original;}
+}
+
+function report(v){const values=v.values;return [values.hall||v.name,"총점: "+total(values)+"/100 (배점 "+scoreCount(values)+"/5)",...sections.flatMap(sec=>["\n"+sec.title,...sec.groups.flatMap(([name,fs])=>["["+name+"]",...fs.map(f=>f.label+": "+(f.type==="check"?(values[f.id]===true?"완료":"미체크"):pdfAnswer(f,values)))])])].join("\n");}
+function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+let toastTimer;function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),2800);}
+// Supabase cloud sync. Publishable key is intended for browser use; RLS checks membership.
+const SUPABASE_URL="https://ndlstetnpmdntohbkfly.supabase.co";
+const SUPABASE_KEY="sb_publishable_K5ljWrgTQjeWMN7kiH-PtA_PiwMjVI9";
+const META="$meta",LEGACY="$legacy",DB="wedding_entries",SCOPE="wedding-cloud-v1:";
+const fieldIds=new Set(all.map(f=>f.id));
+const client=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+let ready=false,booting=false,uid=null,epoch=0,cloudRows=new Map(),pending=new Map(),channel=null;
+let saveTimer=null,pullTimer=null,pollTimer=null,pulling=false,pullAgain=false,flushing=false,revision=0;
+let lastSaved=null,fetchError=false,writeError=false,localQueueOK=true,realtimeOK=false,retryDelay=700;
+const rowKey=(venue,field)=>JSON.stringify([venue,field]);
+const prefKey=()=>SCOPE+uid+":ui",queueKey=()=>SCOPE+uid+":pending";
+function savePreferences(){if(!uid||!ready)return;try{localStorage.setItem(prefKey(),JSON.stringify({active:state.active,tab,filter,sortMode}));}catch{}}
+function loadPreferences(){let p={};try{p=JSON.parse(localStorage.getItem(prefKey())||"{}")}catch{}return {active:typeof p.active==="string"?p.active:"v0",ui:{tab:Number.isInteger(p.tab)&&p.tab>=0&&p.tab<=5?p.tab:0,filter:["전체","통과","보류","탈락","미판정","미방문"].includes(p.filter)?p.filter:"전체",sortMode:["점수순","등록순"].includes(p.sortMode)?p.sortMode:"점수순"}}}
+function saveQueue(){if(!uid)return;try{if(pending.size)localStorage.setItem(queueKey(),JSON.stringify([...pending.values()]));else localStorage.removeItem(queueKey());localQueueOK=true;}catch{localQueueOK=false;}}
+function loadQueue(){pending=new Map();localQueueOK=true;try{const rows=JSON.parse(localStorage.getItem(queueKey())||"[]");if(!Array.isArray(rows))throw Error();for(const item of rows){if(!item?.row||typeof item.row.venue_id!=="string"||typeof item.row.field_id!=="string"||!(fieldIds.has(item.row.field_id)||[META,LEGACY].includes(item.row.field_id)))continue;pending.set(rowKey(item.row.venue_id,item.row.field_id),item)}}catch{localQueueOK=false;}}
+function metaFor(id){const key=rowKey(id,META);return (pending.get(key)?.row||cloudRows.get(key))?.value;}
+function mergedRows(){const rows=new Map(cloudRows);for(const [k,p] of pending)rows.set(k,p.row);return rows;}
+function toVenues(rows){const result=[];for(const r of rows.values()){if(r.field_id!==META||!r.value||typeof r.value!=="object"||r.value.deleted||typeof r.value.name!=="string")continue;const v={id:r.venue_id,name:r.value.name,values:{hall:r.value.name}};for(const f of all){const val=rows.get(rowKey(v.id,f.id))?.value;if(typeof val!=="string"&&typeof val!=="number")continue;const x=String(val);if(f.type==="choice"&&x&&!f.options.includes(x))continue;if(f.type==="rating"&&x&&!["1","2","3","4","5"].includes(x))continue;v.values[f.id]=x;}if(v.values.hall.trim())v.name=v.values.hall.trim();const legacy=plainValues(rows.get(rowKey(v.id,LEGACY))?.value);if(Object.keys(legacy).length)v.legacy=legacy;result.push({v,order:Number.isFinite(r.value.order)?r.value.order:0});}return result.sort((a,b)=>a.order-b.order||a.v.id.localeCompare(b.v.id)).map(x=>x.v);}
+function refreshVisible(force=false){if(!ready)return;const old=state.venues,oldActive=current()?.id,newVenues=toVenues(mergedRows());const changed=JSON.stringify(old)!==JSON.stringify(newVenues);if(!changed&&!force)return;state.venues=newVenues;if(!state.venues.some(v=>v.id===state.active))state.active=state.venues[0]?.id||"";const rosterChanged=JSON.stringify(old.map(v=>[v.id,v.values.hall||v.name]))!==JSON.stringify(newVenues.map(v=>[v.id,v.values.hall||v.name]));if(rosterChanged||force)updateVenue();if(force||oldActive!==current()?.id||tab===5||!current()){render();return;}const values=current().values;for(const input of document.querySelectorAll("#content [data-id]")){if(input===document.activeElement)continue;const val=String(values[input.dataset.id]??"");if(input.value!==val)input.value=val;}for(const b of document.querySelectorAll("#content [data-choice]")){const on=String(values[b.dataset.choice]??"")===b.dataset.value;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));}updateProgress();persist();}
+// Preserve cursor position while a user is typing; apply remote text when they leave the field.
+$("content").addEventListener("focusout",e=>{const el=e.target,field=el.dataset?.id,venue=current()?.id;if(!field)return;setTimeout(()=>{if(ready&&current()?.id===venue&&el.isConnected&&document.activeElement!==el){const v=String(current().values[field]??"");if(el.value!==v)el.value=v;}},0)});
+function updateSyncStatus(){if(!ready)return;const el=$("saveStatus");let msg,color="";if(pending.size){if(!localQueueOK){msg="저장 대기 · 브라우저 임시 저장 실패";color="error";}else if(writeError||navigator.onLine===false){msg="연결 오류 · 미전송 "+pending.size+"개 (자동 재시도)";color="error";}else{msg="클라우드 저장 중 · "+pending.size+"개";color="syncPending";}}else if(fetchError||navigator.onLine===false){msg="연결 오류 · 재접속 시 갱신";color="error";}else if(!realtimeOK){msg="클라우드 저장됨 · 실시간 연결 확인 중";color="syncPending";}else{msg="● 클라우드 저장 완료"+(lastSaved?" "+lastSaved.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"");}el.textContent=msg;el.classList.toggle("error",color==="error");el.classList.toggle("syncPending",color==="syncPending");}
+function queueRows(rows){if(!ready||!uid)return;const at=new Date().toISOString();for(const r of rows){const k=rowKey(r.venue_id,r.field_id),existing=pending.get(k)?.row||cloudRows.get(k);if(existing&&JSON.stringify(existing.value)===JSON.stringify(r.value))continue;pending.set(k,{token:Date.now()+"-"+Math.random().toString(36).slice(2),row:{venue_id:r.venue_id,field_id:r.field_id,value:r.value,updated_at:at}});}saveQueue();updateSyncStatus();scheduleFlush(220);}
+function scheduleFlush(delay=0){if(!ready||!pending.size)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>flush(),delay);}
+async function flush(){if(!ready||!uid||flushing||!pending.size)return;if(navigator.onLine===false){updateSyncStatus();return;}const generation=epoch;flushing=true;try{while(ready&&epoch===generation&&pending.size){const batch=[...pending.entries()].slice(0,250);const result=await client.from(DB).upsert(batch.map(x=>x[1].row),{onConflict:"venue_id,field_id"});if(epoch!==generation)return;if(result.error)throw result.error;revision++;for(const [k,item] of batch){cloudRows.set(k,item.row);if(pending.get(k)?.token===item.token)pending.delete(k);}lastSaved=new Date();writeError=false;retryDelay=700;saveQueue();updateSyncStatus();requestPull(70);}}catch(e){if(epoch!==generation)return;console.warn("Cloud save error",e?.message||e);writeError=true;saveQueue();scheduleFlush(retryDelay);retryDelay=Math.min(15000,retryDelay*2);}finally{if(epoch===generation){flushing=false;updateSyncStatus();}}}
+async function readRows(){const rows=new Map(),size=500;for(let start=0;;start+=size){const {data,error}=await client.from(DB).select("venue_id,field_id,value,updated_at").order("venue_id").order("field_id").range(start,start+size-1);if(error)throw error;if(!Array.isArray(data))throw Error("DB 응답 오류");for(const r of data)rows.set(rowKey(r.venue_id,r.field_id),r);if(data.length<size)break;if(start>=50000)throw Error("기록이 너무 많습니다.");}return rows;}
+function requestPull(delay=100){if(!ready)return;if(pulling){pullAgain=true;return;}clearTimeout(pullTimer);pullTimer=setTimeout(pull,delay);}
+async function pull(){if(!ready||!uid||pulling)return;const generation=epoch,rev=revision;pulling=true;try{const rows=await readRows();if(epoch!==generation)return;if(revision!==rev){pullAgain=true;return;}cloudRows=rows;fetchError=false;lastSaved=lastSaved||new Date();refreshVisible();}catch(e){if(epoch!==generation)return;console.warn("Cloud refresh error",e?.message||e);fetchError=true;}finally{if(epoch===generation){pulling=false;updateSyncStatus();if(pullAgain){pullAgain=false;requestPull(80)}}}}
+function replaceShared(next){const now=mergedRows(),desired=new Map();next.venues.forEach((v,i)=>{desired.set(v.id,v);});const rows=[];for(const r of now.values()){if(r.field_id===META&&!desired.has(r.venue_id)&&!r.value?.deleted)rows.push({venue_id:r.venue_id,field_id:META,value:{...r.value,deleted:true}});}next.venues.forEach((v,i)=>{rows.push({venue_id:v.id,field_id:META,value:{name:v.name,order:i,deleted:false}});for(const f of all){const k=rowKey(v.id,f.id),value=String(v.values[f.id]??(f.id==="hall"?v.name:""));if(value||now.has(k))rows.push({venue_id:v.id,field_id:f.id,value});}const k=rowKey(v.id,LEGACY);if(v.legacy||now.has(k))rows.push({venue_id:v.id,field_id:LEGACY,value:v.legacy||{}});});queueRows(rows);state.active=next.active;state.ui=next.ui;applyUI();refreshVisible(true);}
+async function seedDefaults(){const rows=defaults.map((name,i)=>({venue_id:"v"+i,field_id:META,value:{name,order:i,deleted:false}}));const {error}=await client.from(DB).upsert(rows,{onConflict:"venue_id,field_id",ignoreDuplicates:true});if(error)throw error;}
+function setGate(message,form=false,retry=false,logout=false){$("app").hidden=true;$("authGate").hidden=false;$("authMessage").textContent=message;$("loginForm").hidden=!form;$("gateRetry").hidden=!retry;$("gateLogout").hidden=!logout;$("loginBtn").disabled=false;}
+function stopSession(){epoch++;ready=false;booting=false;clearTimeout(saveTimer);clearTimeout(pullTimer);clearInterval(pollTimer);if(channel&&client){try{client.removeChannel(channel)}catch{}channel=null;}uid=null;cloudRows=new Map();pending=new Map();pulling=false;pullAgain=false;flushing=false;realtimeOK=false;fetchError=false;writeError=false;localQueueOK=true;lastSaved=null;retryDelay=700;revision=0;state=fresh();$("content").replaceChildren();$("venue").replaceChildren();$("transfer").classList.add("hidden");$("accountEmail").textContent="";}
+function errorMessage(e){const m=String(e?.message||"");if(/invalid login credentials|invalid credentials/i.test(m))return "이메일 또는 비밀번호가 올바르지 않습니다.";if(/email not confirmed/i.test(m))return "등록 계정의 이메일 확인 상태를 확인해 주세요.";if(/fetch|network|timeout|offline/i.test(m))return "네트워크 연결을 확인하고 다시 시도해 주세요.";return "클라우드 연결에 실패했습니다. Supabase 설정 및 네트워크를 확인해 주세요.";}
+async function startSession(session,force=false){const user=session?.user;if(!user){stopSession();setGate("등록한 계정으로 로그인해 주세요.",true);return;}if(uid===user.id&&(ready||booting)&&!force)return;stopSession();uid=user.id;const generation=epoch;booting=true;setGate("공통 체크리스트 불러오는 중…",false,false,true);try{const {data:member,error}=await client.from("wedding_members").select("user_id").eq("user_id",uid).maybeSingle();if(epoch!==generation)return;if(error)throw error;if(!member){booting=false;setGate("이 계정에는 체크리스트 접근 권한이 없습니다.",false,false,true);return;}loadQueue();let loaded=await readRows();if(epoch!==generation)return;if(![...loaded.values()].some(r=>r.field_id===META)){await seedDefaults();if(epoch!==generation)return;loaded=await readRows();if(epoch!==generation)return;}cloudRows=loaded;const prefs=loadPreferences();state={version:2,active:prefs.active,ui:prefs.ui,venues:toVenues(mergedRows())};if(!state.venues.some(v=>v.id===state.active))state.active=state.venues[0]?.id||"";applyUI();ready=true;booting=false;lastSaved=new Date();$("accountEmail").textContent=user.email||"로그인됨";$("authGate").hidden=true;$("app").hidden=false;updateVenue();render();if(legacyRecord)toast("기존 기록은 후보 비교·저장에서 가져올 수 있습니다.");channel=client.channel("wedding-live-"+user.id+"-"+Math.random().toString(36).slice(2)).on("postgres_changes",{event:"*",schema:"public",table:DB},()=>{if(epoch===generation)requestPull(70)}).subscribe(status=>{if(epoch!==generation)return;realtimeOK=status==="SUBSCRIBED";updateSyncStatus();if(realtimeOK)requestPull(0);});pollTimer=setInterval(()=>{requestPull(0);if(pending.size&&!flushing)scheduleFlush(0)},20000);requestPull(0);scheduleFlush(0);}
+ catch(e){if(epoch!==generation)return;console.warn("Cloud login/load error",e?.message||e);ready=false;booting=false;setGate(errorMessage(e),false,true,true);}}
+async function logout(){if(!client)return;if(ready&&pending.size){await flush();if(pending.size&&!confirm("아직 클라우드로 전송되지 않은 기록이 있습니다. 로그아웃해도 이 브라우저에 저장된 대기 기록은 같은 계정으로 다시 로그인할 때 전송됩니다. 로그아웃할까요?"))return;}const {error}=await client.auth.signOut({scope:"local"});if(error){if(ready)toast("로그아웃에 실패했습니다. 다시 시도해 주세요.");else $("authMessage").textContent="로그아웃에 실패했습니다. 다시 시도해 주세요.";return;}stopSession();setGate("로그아웃했습니다. 등록한 계정으로 로그인해 주세요.",true);}
+$("logout").onclick=logout;$("gateLogout").onclick=logout;
+$("gateRetry").onclick=async()=>{if(!client){location.reload();return;}const {data,error}=await client.auth.getSession();if(error){setGate(errorMessage(error),true,true,false);return;}startSession(data.session,true);};
+$("loginForm").onsubmit=async e=>{e.preventDefault();if(!client){setGate("연결 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.",true,true);return;}$("loginBtn").disabled=true;$("authMessage").textContent="로그인 중…";try{const {data,error}=await client.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});if(error)throw error;$("loginPassword").value="";await startSession(data.session);}catch(e){setGate(errorMessage(e),true);}finally{$("loginBtn").disabled=false;}};
+window.addEventListener("online",()=>{if(ready){requestPull(0);scheduleFlush(0);updateSyncStatus();}});
+window.addEventListener("offline",updateSyncStatus);
+window.addEventListener("focus",()=>{if(ready){requestPull(0);scheduleFlush(0)}});
+document.addEventListener("visibilitychange",()=>{if(!ready)return;if(document.visibilityState==="visible"){requestPull(0);scheduleFlush(0)}else if(pending.size){saveQueue();flush();}});
+window.addEventListener("pagehide",()=>{if(ready&&pending.size){saveQueue();flush()}});
+window.addEventListener("beforeunload",e=>{if(ready&&pending.size&&!localQueueOK){e.preventDefault();e.returnValue="";}});
+if(!client){setGate("연결 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.",false,true,false);}else{
+ client.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{if(event==="SIGNED_OUT")startSession(null);else if(event==="SIGNED_IN"||(event==="INITIAL_SESSION"&&!uid))startSession(session);},0)});
+ client.auth.getSession().then(({data,error})=>{if(error)setGate(errorMessage(error),true,true);else startSession(data.session)}).catch(e=>setGate(errorMessage(e),true,true));
+}
+
+</script>
+</body></html>
